@@ -1,0 +1,62 @@
+name: QA Automation Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"   # nightly full cross-browser + mobile run
+
+jobs:
+  fast-checks:
+    name: Fast checks (Chromium, every commit)
+    runs-on: ubuntu-latest
+    env:
+      TEST_ENV: staging
+      WORKFLOWPRO_API_TOKEN: ${{ secrets.WORKFLOWPRO_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: API tests
+        run: pytest tests/api -v --junitxml=reports/api-junit.xml
+      - name: UI tests (Chromium only)
+        run: pytest tests/ui --browser chromium -n auto --reruns 1 --junitxml=reports/ui-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fast-checks-reports
+          path: reports/*.xml
+
+  cross-browser-and-mobile:
+    name: Full matrix (nightly + release branches)
+    if: github.event_name == 'schedule' || startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    env:
+      TEST_ENV: prod-like
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      WORKFLOWPRO_API_TOKEN: ${{ secrets.WORKFLOWPRO_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium firefox webkit
+      - name: Full UI matrix
+        run: |
+          pytest tests/ui -n auto \
+            --browser chromium --browser firefox --browser webkit \
+            --tenant company1 --tenant company2 \
+            --junitxml=reports/ui-matrix-junit.xml
+      - name: Integration (API + UI + mobile + tenant isolation)
+        run: pytest tests/integration --tenant company1 --tenant company2 --junitxml=reports/integration-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-matrix-reports
+          path: reports/*.xml

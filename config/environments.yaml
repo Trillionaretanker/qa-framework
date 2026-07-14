@@ -1,0 +1,9 @@
+staging:
+  base_domain: "workflowpro-staging.com"
+  api_url: "https://api.workflowpro-staging.com"
+  bypass_2fa: true          # test-only header supported in staging (assumption — confirm with dev team)
+
+prod-like:
+  base_domain: "workflowpro.com"
+  api_url: "https://api.workflowpro.com"
+  bypass_2fa: false         # real 2FA flow must be exercised at least once per release

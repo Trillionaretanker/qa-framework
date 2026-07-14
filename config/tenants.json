@@ -1,0 +1,18 @@
+{
+  "company1": {
+    "display_name": "Company One Inc.",
+    "users": {
+      "admin":    { "email": "admin@company1.test",    "password": "REDACTED_USE_ENV_OR_VAULT", "requires_2fa": true },
+      "manager":  { "email": "manager@company1.test",  "password": "REDACTED_USE_ENV_OR_VAULT", "requires_2fa": false },
+      "employee": { "email": "employee@company1.test", "password": "REDACTED_USE_ENV_OR_VAULT", "requires_2fa": false }
+    }
+  },
+  "company2": {
+    "display_name": "Company Two LLC",
+    "users": {
+      "admin":    { "email": "admin@company2.test",    "password": "REDACTED_USE_ENV_OR_VAULT", "requires_2fa": true },
+      "manager":  { "email": "manager@company2.test",  "password": "REDACTED_USE_ENV_OR_VAULT", "requires_2fa": false },
+      "employee": { "email": "employee@company2.test", "password": "REDACTED_USE_ENV_OR_VAULT", "requires_2fa": false }
+    }
+  }
+}

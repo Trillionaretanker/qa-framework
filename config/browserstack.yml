@@ -1,0 +1,29 @@
+# BrowserStack capability matrix.
+# Kept intentionally small for CI cost control — see docs/part2_framework_design.md
+# "BrowserStack strategy" section for the reasoning on what runs where.
+
+desktop:
+  - browser: chrome
+    browser_version: latest
+    os: Windows
+    os_version: "11"
+  - browser: firefox
+    browser_version: latest
+    os: Windows
+    os_version: "11"
+  - browser: safari
+    browser_version: latest
+    os: OS X
+    os_version: Sonoma
+
+mobile_real_devices:
+  - device: iPhone 15
+    os_version: "17"
+    browser: safari
+  - device: Samsung Galaxy S23
+    os_version: "13.0"
+    browser: chrome
+
+project_name: WorkFlowPro-QA
+build_prefix: "wfp-ci"        # actual build name appended with CI run id at runtime
+local: false                   # set true only if testing against a non-public staging URL

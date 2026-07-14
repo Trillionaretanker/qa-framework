@@ -1,0 +1,6 @@
+{
+  "baseline_projects": [
+    { "name": "Website Redesign", "description": "Q3 marketing site refresh", "team_members": ["manager@company1.test"] },
+    { "name": "Mobile App v2",   "description": "Native app rebuild",        "team_members": ["admin@company1.test"] }
+  ]
+}
